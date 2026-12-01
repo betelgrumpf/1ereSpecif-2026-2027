@@ -1,0 +1,277 @@
+\documentclass[11pt,a4paper]{article}  % Déclare la classe du document.
+
+\newcommand{\chaptermark}[2]{\og #2 \fg{} (#1)} % ligne uniquement pour éviter une erreur en cas d'article
+\input{../1ere-preambule}
+
+\usepackage{epic}   % extension et simplification de  l'environnement picture
+\usepackage{graphicx}    % permet d'inclure des graphique externe dans un document
+\usepackage{arydshln}   %permet d'avoir des lignes en pointillés
+
+\rhead{\textcolor{red}{Correction DS n$^{\circ}02$ $-$ Fonction affine $-$ 24/11/2026}}
+
+\newcommand{\va}[1]{\lvert \ #1 \ \rvert}
+\newcommand{\vaf}[1]{\left\lvert \ #1\  \right\rvert}
+
+\begin{document}
+	\graphicspath{{images/}}
+
+	\begin{center}
+		\fbox{
+			\begin{minipage}[]{15cm}
+				\begin{center}
+					\LARGE{\rule{0.5cm}{0pt}\rule[-0.25cm]{0pt}{0.9cm}
+						\textcolor{red}{Correction du DS n$^{\circ}02$ $-$ 24/11/2026 \\
+						Croissance Linéaire $-$ Fonction affine}
+					}
+				\end{center}
+			\end{minipage}
+		}
+	\end{center}
+
+	\begin{center}\textit{Questions \ding{46} : 4 points au total (exercice 2). Les élèves avec un tiers-temps sont notés sur 16 points (note ramenée sur 20).}\end{center}
+
+	%=====================================================
+	\exerciceDS{ $-$ (4 points)}
+
+	Soit $f$ la fonction affine définie pour tout réel $x$ par $f(x)=3 x-7$.
+	\begin{enumMet}
+		\item Déterminer $f(-3)$.
+
+		\begin{corrBox}
+			$f(-3)=3\times(-3)-7=-9-7=\mRouge{-16}$ \quad \bareme{1} \quad \emph{($0{,}5$ pour le calcul posé, $0{,}5$ pour le résultat)}
+		\end{corrBox}
+
+		\item Quelle est l'image de 5 par $f$ ?
+
+		\begin{corrBox}
+			$f(5)=3\times 5-7=15-7=8$ \quad \bareme{0,5}
+
+			L'image de $5$ par $f$ est $\mRouge{8}$. \quad \bareme{0,5}
+		\end{corrBox}
+
+		\item Résoudre $f(x)=4$.
+
+		\begin{corrBox}
+			$f(x)=4 \iff 3x-7=4 \iff 3x=11 \iff x=\dfrac{11}{3}$ \quad \bareme{0,5}
+
+			$\mRougeWB{S=\left\{\dfrac{11}{3}\right\}}$ \quad \bareme{0,5}
+		\end{corrBox}
+
+		\item Déterminer le ou les antécédents de 7 par $f$.
+
+		\begin{corrBox}
+			On résout $f(x)=7$ : $3x-7=7 \iff 3x=14 \iff x=\dfrac{14}{3}$ \quad \bareme{0,5}
+
+			Le nombre $7$ a un unique antécédent par $f$ : $\mRougeWB{\dfrac{14}{3}}$. \quad \bareme{0,5}
+
+			\emph{(Accepter une valeur approchée seulement si la valeur exacte $\dfrac{14}{3}$ apparaît ; sinon $0{,}25$.)}
+		\end{corrBox}
+	\end{enumMet}
+
+	%=====================================================
+	\exerciceDS{ \ding{46} $-$ (4 points)}
+	La fonction $f$ est une fonction dont la représentation graphique est la droite $(A B)$ et la fonction $g$ une fonction dont la représentation graphique est la droite $(CD)$.
+
+	\ding{46} Par lecture graphique, exprimer $f(x)$ et $g(x)$ en fonction de $x$.
+
+	\begin{center}
+		\newrgbcolor{xdxdff}{0.49019607843137253 0.49019607843137253 1.}
+		\newrgbcolor{ududff}{0.30196078431372547 0.30196078431372547 1.}
+		\newrgbcolor{qqzzqq}{0. 0.6 0.}
+		\psset{xunit=1.0cm,yunit=1.0cm,algebraic=true,dimen=middle,dotstyle=o,dotsize=5pt 0,linewidth=1.2pt,arrowsize=3pt 2,arrowinset=0.25}
+		\begin{pspicture*}(-1.5,-2.8)(7.8,4.2)
+			\multips(0,-2)(0,1.0){8}{\psline[linestyle=dashed,linecap=1,dash=1.5pt 1.5pt,linewidth=0.4pt,linecolor=lightgray]{c-c}(-1.5,0)(7.8,0)}
+			\multips(-1,0)(1.0,0){10}{\psline[linestyle=dashed,linecap=1,dash=1.5pt 1.5pt,linewidth=0.4pt,linecolor=lightgray]{c-c}(0,-2.8)(0,4.2)}
+			\psaxes[labelFontSize=\scriptstyle,xAxis=true,yAxis=true,Dx=1.,Dy=1.,ticksize=-2pt 0,subticks=2]{->}(0,0)(-1.5,-2.8)(7.8,4.2)
+			\psplot[linewidth=1.3pt,linecolor=red]{-1.5}{7.8}{(-4.--2.*x)/4.}
+			\psplot[linewidth=1.3pt,linecolor=qqzzqq]{-1.5}{7.8}{(--17.-2.*x)/5.}
+			% triangles de pente (correction)
+			\psline[linestyle=dashed,linecolor=orange,linewidth=1pt]{->}(0,-1)(4,-1)
+			\psline[linestyle=dashed,linecolor=orange,linewidth=1pt]{->}(4,-1)(4,1)
+			\rput(2,-1.3){\small\textcolor{orange}{$+4$}}
+			\rput(4.4,-0.2){\small\textcolor{orange}{$+2$}}
+			\psline[linestyle=dashed,linecolor=orange,linewidth=1pt]{->}(1,3)(6,3)
+			\psline[linestyle=dashed,linecolor=orange,linewidth=1pt]{->}(6,3)(6,1)
+			\rput(3.5,3.3){\small\textcolor{orange}{$+5$}}
+			\rput(6.4,2){\small\textcolor{orange}{$-2$}}
+			\psdots[dotstyle=x,linecolor=xdxdff, linewidth=8pt,dotsize=10pt](0.,-1.)
+			\rput[bl](0.22,-1.4){\xdxdff{$A$}}
+			\psdots[dotstyle=x,linecolor=ududff, linewidth=8pt,dotsize=10pt](4.,1.)
+			\rput[bl](4.08,1.2){\ududff{$B$}}
+			\rput[bl](-1.4,-1.5){\red{$f$}}
+			\psdots[dotstyle=x,linecolor=ududff, linewidth=8pt,dotsize=10pt](1.,3.)
+			\rput[bl](1.08,3.2){\ududff{$C$}}
+			\psdots[dotstyle=x,linecolor=ududff, linewidth=8pt,dotsize=10pt](6.,1.)
+			\rput[bl](6.08,1.2){\ududff{$D$}}
+			\rput[bl](-1.4,3.64){\qqzzqq{$g$}}
+		\end{pspicture*}
+	\end{center}
+
+	\begin{corrBox}
+		\textbf{Fonction $f$} \emph{(1,5 point)} : la droite $(AB)$ n'est pas verticale, $f$ est affine : $f(x)=mx+p$.
+		\begin{itemize}
+			\item Ordonnée à l'origine : $(AB)$ coupe l'axe des ordonnées en $A(0\,;\,-1)$, donc $p=-1$. \quad \bareme{0,5}
+			\item Coefficient directeur : de $A$ à $B$, on avance de $4$ et on monte de $2$, donc $m=\dfrac{2}{4}=\dfrac{1}{2}$. \quad \bareme{0,5}
+		\end{itemize}
+		Donc $\mRougeWB{f(x)=\dfrac{1}{2}x-1}$. \quad \bareme{0,5}
+
+		\medskip
+		\textbf{Fonction $g$} \emph{(2,5 points)} : $g(x)=mx+p$.
+		\begin{itemize}
+			\item Coefficient directeur : de $C(1\,;\,3)$ à $D(6\,;\,1)$, on avance de $5$ et on descend de $2$, donc $m=\dfrac{-2}{5}=-\dfrac{2}{5}$. \quad \bareme{1}
+			\item L'ordonnée à l'origine ne se lit pas précisément (entre $3$ et $4$) : on la calcule avec le point $C$.
+
+			$g(1)=3 \iff -\dfrac{2}{5}\times 1+p=3 \iff p=3+\dfrac{2}{5}=\dfrac{15}{5}+\dfrac{2}{5}=\dfrac{17}{5}$ \quad \bareme{1}
+		\end{itemize}
+		Donc $\mRougeWB{g(x)=-\dfrac{2}{5}x+\dfrac{17}{5}}$. \quad \bareme{0,5}
+
+		\emph{Barème : accepter $p=3{,}4$. Si $p$ est seulement lu approximativement (par exemple $p\approx 3{,}5$) sans calcul : $0{,}25$ sur $1$ pour $p$.}
+		\emph{(Vérification : $g(6)=-\dfrac{12}{5}+\dfrac{17}{5}=\dfrac{5}{5}=1$.)}
+	\end{corrBox}
+
+	%=====================================================
+	\exerciceDS{ $-$ (3 points)}
+	On a représenté ci-dessous, par une droite, une fonction $g$. Exprimer $g(x)$ en fonction de $x$.
+
+	\begin{center}
+		\newrgbcolor{ududff}{0.30196078431372547 0.30196078431372547 1.}
+		\psset{xunit=1.0cm,yunit=1.0cm,algebraic=true,dimen=middle,dotstyle=o,dotsize=5pt 0,linewidth=1.2pt,arrowsize=3pt 2,arrowinset=0.25}
+		\begin{pspicture*}(-1.7,-0.5)(13.5,2.8)
+			\multips(0,0)(0,1.0){4}{\psline[linestyle=dashed,linecap=1,dash=1.5pt 1.5pt,linewidth=0.4pt,linecolor=lightgray]{c-c}(-1.7,0)(13.5,0)}
+			\multips(-1,0)(1.0,0){16}{\psline[linestyle=dashed,linecap=1,dash=1.5pt 1.5pt,linewidth=0.4pt,linecolor=lightgray]{c-c}(0,-0.5)(0,2.8)}
+			\psaxes[labelFontSize=\scriptstyle,xAxis=true,yAxis=true,Dx=1.,Dy=1.,ticksize=-2pt 0,subticks=2]{->}(0,0)(-1.7,-0.5)(13.5,2.8)
+			\psplot[linewidth=1.3pt,linecolor=red]{-1.7}{13.5}{(--6.--1.*x)/9.}
+			\psdots[dotstyle=x,linecolor=ududff, linewidth=8pt,dotsize=10pt](12.,2.)
+			\psdots[dotstyle=x,linecolor=ududff, linewidth=8pt,dotsize=10pt](3.,1.)
+			\rput[bl](-0.8,0.7){\red{$g$}}
+		\end{pspicture*}
+	\end{center}
+
+	\begin{corrBox}
+		La représentation graphique est une droite non verticale : $g$ est affine, $g(x)=mx+p$.
+
+		L'ordonnée à l'origine ne se lit pas précisément : on utilise les deux points marqués, de coordonnées $\mRouge{(3\,;\,1)}$ et $\mRouge{(12\,;\,2)}$. \quad \bareme{0,5}
+		\[m=\frac{2-1}{12-3}=\frac{1}{9}, \quad\text{donc } g(x)=\frac{1}{9}x+p. \quad \bareme{1}\]
+		Or $g(3)=1 \iff \dfrac{1}{9}\times 3+p=1 \iff \dfrac{1}{3}+p=1 \iff p=1-\dfrac{1}{3}=\dfrac{2}{3}$. \quad \bareme{1}
+
+		Donc $\mRougeWB{g(x)=\dfrac{1}{9}x+\dfrac{2}{3}}$. \quad \bareme{0,5}
+
+		\emph{(Vérification : $g(12)=\dfrac{12}{9}+\dfrac{6}{9}=\dfrac{18}{9}=2$.)}
+	\end{corrBox}
+
+	%=====================================================
+	\exerciceDS{ $-$ (4 points)}
+
+	La fonction $f$ est une fonction affine dont la représentation graphique passe par les points $A(2 ; 9)$ et $B(10 ;-3)$.
+	\begin{enumMet}
+		\item Montrer que $f(x)=-\dfrac{3}{2}x+12$.
+
+		\begin{corrBox}
+			\textbf{Méthode 1 (calcul de $m$ et $p$).} $f$ est affine : $f(x)=mx+p$.
+			\[m=\frac{y_B-y_A}{x_B-x_A}=\frac{-3-9}{10-2}=\frac{-12}{8}=-\frac{3}{2} \quad \bareme{1}\]
+			\emph{($0{,}5$ pour la formule correctement appliquée, $0{,}5$ pour la simplification.)}
+
+			Or $f(2)=9 \iff -\dfrac{3}{2}\times 2+p=9 \iff -3+p=9 \iff p=12$. \quad \bareme{0,5}
+
+			Donc $\mRougeWB{f(x)=-\dfrac{3}{2}x+12}$. \quad \bareme{0,5}
+
+			\medskip
+			\textbf{Méthode 2 (vérification), acceptée :} $f(2)=-3+12=9$ \bareme{0,75} et $f(10)=-15+12=-3$ \bareme{0,75}.
+			La droite d'équation $y=-\dfrac{3}{2}x+12$ passe donc par $A$ et $B$ ; or il n'existe qu'une seule droite passant par deux points, d'où le résultat. \bareme{0,5}
+		\end{corrBox}
+
+		\item Calculer $f(4)$.
+
+		\begin{corrBox}
+			$f(4)=-\dfrac{3}{2}\times 4+12=-\dfrac{12}{2}+12=-6+12=\mRouge{6}$ \quad \bareme{1} \quad \emph{($0{,}5$ pour le calcul posé, $0{,}5$ pour le résultat)}
+		\end{corrBox}
+
+		\item Le point de coordonnées $(6 ; 3)$ appartient-il à la courbe représentative de $f$ ?
+
+		\begin{corrBox}
+			$f(6)=-\dfrac{3}{2}\times 6+12=-9+12=3$ \quad \bareme{0,5}
+
+			On retrouve l'ordonnée du point, donc le point de coordonnées $(6\,;\,3)$ \mRougeWB{\textbf{appartient}} à la courbe représentative de $f$. \quad \bareme{0,5}
+		\end{corrBox}
+	\end{enumMet}
+
+	%=====================================================
+	\exerciceDS{ $-$ (2 points)}
+
+	Parmi les fonctions affines définies ci-dessous, dire celles qui sont croissantes, celles qui sont décroissantes et celles qui sont constantes.
+	\begin{multicols}{3}
+		\begin{enumMet}
+			\item $f(x)=-\dfrac{1}{4} x+1$
+			\item $f(x)=5 x+3$
+			\item $f(x)=5-4x$
+			\item $f(x)=-7$
+			\item $f(x)=-2+x$
+			\item $f(x)=-6 x$
+		\end{enumMet}
+	\end{multicols}
+
+	\begin{corrBox}
+		Une fonction affine $x\mapsto mx+p$ est croissante si $m>0$, décroissante si $m<0$ et constante si $m=0$. \quad \bareme{0,5}
+
+		\begin{center}
+			\setlength{\extrarowheight}{4pt}
+			\begin{tabular}{|c|c|c|c|}
+				\hline
+				Fonction & Coefficient $m$ & Sens de variation & Barème \\
+				\hline 1) $f(x)=-\dfrac{1}{4}x+1$ & $-\dfrac{1}{4}<0$ & \mRougeWB{décroissante} & \bareme{0,25} \\[4pt]
+				\hline 2) $f(x)=5x+3$ & $5>0$ & \mRougeWB{croissante} & \bareme{0,25} \\
+				\hline 3) $f(x)=5-4x=-4x+5$ & $-4<0$ & \mRougeWB{décroissante} & \bareme{0,25} \\
+				\hline 4) $f(x)=-7$ & $0$ & \mRougeWB{constante} & \bareme{0,25} \\
+				\hline 5) $f(x)=-2+x=x-2$ & $1>0$ & \mRougeWB{croissante} & \bareme{0,25} \\
+				\hline 6) $f(x)=-6x$ & $-6<0$ & \mRougeWB{décroissante} & \bareme{0,25} \\
+				\hline
+			\end{tabular}
+		\end{center}
+
+		\textbf{Bilan :} croissantes : 2) et 5) ; décroissantes : 1), 3) et 6) ; constante : 4).
+
+		\emph{Barème : $0{,}5$ pour la règle sur le signe de $m$ (énoncée ou utilisée de façon visible), $0{,}25$ par fonction correctement classée.}
+	\end{corrBox}
+
+	%=====================================================
+	\exerciceDS{ $-$ (3 points)}
+
+	Soit $g$ la fonction définie pour tout nombre réel $x$ par $g(x)=8-\dfrac{x}{3}$.
+	\begin{enumMet}
+		\item Déterminer le sens de variation de $g$.
+
+		\begin{corrBox}
+			$g(x)=8-\dfrac{x}{3}=-\dfrac{1}{3}x+8$ : $g$ est affine de coefficient directeur $m=-\dfrac{1}{3}$. \quad \bareme{0,5}
+
+			Comme $m<0$, $g$ est \mRougeWB{\textbf{strictement décroissante}} sur $\mathbb{R}$. \quad \bareme{0,5}
+		\end{corrBox}
+
+		\item Comparer les valeurs de $g(54)$ et $g(58)$ sans les calculer.
+
+		\begin{corrBox}
+			$54<58$ et $g$ est strictement décroissante sur $\mathbb{R}$ : elle \og renverse \fg{} l'ordre. \quad \bareme{0,5}
+
+			Donc $\mRouge{g(54)>g(58)}$. \quad \bareme{0,5}
+
+			\emph{(Vérification hors barème : $g(54)=8-18=-10$ et $g(58)=8-\dfrac{58}{3}\approx -11{,}3$.)}
+		\end{corrBox}
+
+		\item Déterminer le signe de $g(x)$ selon les valeurs de $x$.
+
+		\begin{corrBox}
+			$g(x)=0 \iff 8-\dfrac{x}{3}=0 \iff \dfrac{x}{3}=8 \iff x=8\times 3=24$ \quad \bareme{0,5}
+
+			$g$ est strictement décroissante et s'annule en $24$ : elle est positive avant $24$ et négative après.
+
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzTabInit[lgt=2,espcl=3]{$x$/1,$g(x)$/1}{$-\infty$,$24$,$+\infty$}
+					\tkzTabLine{,+,z,-,}
+				\end{tikzpicture}
+				\quad \bareme{0,5}
+			\end{center}
+			$g(x)>0$ pour $x\in\,]-\infty\,;\,24[$ ; $g(24)=0$ ; $g(x)<0$ pour $x\in\,]24\,;\,+\infty[$.
+		\end{corrBox}
+	\end{enumMet}
+
+\end{document}

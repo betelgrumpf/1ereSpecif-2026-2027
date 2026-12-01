@@ -1,0 +1,835 @@
+\documentclass[12pt,a4paper]{book}
+%\documentclass[a4paper,french]{book}
+%\usepackage[17pt]{extsizes}
+
+
+\input{../1ere-preambule}
+
+\pgfplotsset{compat=1.18}
+
+% ===== Styles pgfplots pour les graphiques de la correction =====
+\pgfplotsset{
+	repere/.style={
+		axis lines=middle,
+		axis line style={-stealth},
+		grid=both,
+		grid style={gray!25},
+		minor tick num=0,
+		tick label style={font=\scriptsize, fill=white, inner sep=1pt},
+		xlabel={}, ylabel={},
+		samples=150,
+		clip=true,
+	},
+	nuage/.style={only marks, mark=x, mark size=3pt, very thick, blue!70!black},
+	pmoyen/.style={only marks, mark=*, mark size=2.2pt, red!85!white},
+}
+
+% Secteur de diagramme circulaire : \secteur{rayon}{angle début}{angle fin}{couleur}{étiquette}
+\newcommand{\secteur}[5]{%
+	\fill[#4, draw=white, thick] (0,0) -- (#2:#1) arc (#2:#3:#1) -- cycle;
+	\node[font=\footnotesize\bfseries] at ({(#2+#3)/2}:{0.65*#1}) {#5};}
+
+\begin{document}
+\graphicspath{{images/}}
+\setcounter{chapter}{1}
+\chapter[Stats - Exercices (correction)]{Statistiques à deux variables \\ Exercices -- Correction}
+\thispagestyle{fancy}
+
+
+%==================================================================
+\exerciceDS{} \textbf{Jurassic World}
+
+À l'occasion de la sortie du dernier film de la trilogie \emph{Jurassic World} en juin 2022, le cinéma de Maurepas interroge tous ses clients. 450 clients ont vu les deux premiers films, contre 200 clients qui n'ont vu aucun des deux. 50 clients ont vu juste le premier volet et 300 ont vu juste le deuxième.
+
+\begin{enumMet}
+	\item Recopier et compléter le tableau croisé suivant.
+
+	\begin{corrBox}
+		On place d'abord les données de l'énoncé :
+		\begin{itemize}
+			\item \og vu les deux films \fg{} : volet 1 vu \textbf{et} volet 2 vu $\to$ 450 ;
+			\item \og vu aucun des deux \fg{} : volet 1 non vu \textbf{et} volet 2 non vu $\to$ 200 ;
+			\item \og vu juste le premier \fg{} : volet 1 vu \textbf{et} volet 2 non vu $\to$ 50 ;
+			\item \og vu juste le deuxième \fg{} : volet 1 non vu \textbf{et} volet 2 vu $\to$ 300.
+		\end{itemize}
+		On complète ensuite les totaux par additions (en bleu).
+
+		\begin{center}
+			\setlength{\extrarowheight}{3pt}
+			\begin{tabular}{|l|c|c|c|}
+				\hline
+				& \textbf{Volet 1 vu} & \textbf{Volet 1 non vu} & \textbf{Total} \\
+				\hline
+				\textbf{Volet 2 vu} & 450 & 300 & \mBleuWB{450+300=750} \\
+				\hline
+				\textbf{Volet 2 non vu} & 50 & 200 & \mBleuWB{50+200=250} \\
+				\hline
+				\textbf{Total} & \mBleuWB{450+50=500} & \mBleuWB{300+200=500} & \mBleuWB{750+250=1\,000} \\
+				\hline
+			\end{tabular}
+		\end{center}
+		Vérification : $500+500=1\,000$.
+	\end{corrBox}
+	\item Combien de clients ont vu le volet 1 de la saga ?
+
+	\begin{corrBox}
+		On lit le total de la colonne \og Volet 1 vu \fg{} : \textbf{500 clients} ont vu le volet 1.
+	\end{corrBox}
+	\item Sur combien de personnes a porté le sondage ?
+
+	\begin{corrBox}
+		On lit l'effectif total (case en bas à droite) : le sondage a porté sur \textbf{1\,000 personnes}.
+	\end{corrBox}
+	\item Parmi les clients ayant vu le volet 1, quelle est la fréquence de ceux qui ont aussi vu le volet 2 ? Même question parmi les clients n'ayant pas vu le volet 1. Commenter.
+
+	\begin{corrBox}
+		Parmi les 500 clients ayant vu le volet 1, 450 ont vu le volet 2 :
+		$f_1=\dfrac{450}{500}=0,9$ soit $\mathbf{90}$ \textbf{\%}.
+
+		Parmi les 500 clients n'ayant pas vu le volet 1, 300 ont vu le volet 2 :
+		$f_2=\dfrac{300}{500}=0,6$ soit $\mathbf{60}$ \textbf{\%}.
+
+		\textbf{Commentaire} : $90\,\%>60\,\%$. Les clients qui ont vu le premier volet ont, en proportion, beaucoup plus souvent vu le deuxième.
+	\end{corrBox}
+\end{enumMet}
+
+%==================================================================
+\exerciceDS{} \textbf{Refuge}
+
+Un refuge de la SPA qui a ouvert en début d'année a accueilli 60 chiens et 50 chats. La moitié des chats a été adoptée contre un tiers des chiens.
+
+\begin{enumMet}
+	\item Dresser le tableau croisé d'effectifs correspondant à la situation et présentant les différents animaux en colonne et les adoptions ou non en ligne.
+
+	\begin{corrBox}
+		Chats adoptés : $\dfrac{50}{2}=25$. \qquad Chiens adoptés : $\dfrac{60}{3}=20$.
+
+		On complète ensuite par soustraction et addition (en bleu).
+
+		\begin{center}
+			\setlength{\extrarowheight}{3pt}
+			\begin{tabular}{|l|c|c|c|}
+				\hline
+				& \textbf{Chiens} & \textbf{Chats} & \textbf{Total} \\
+				\hline
+				\textbf{Adoptés} & 20 & 25 & \mBleuWB{20+25=45} \\
+				\hline
+				\textbf{Non adoptés} & \mBleuWB{60-20=40} & \mBleuWB{50-25=25} & \mBleuWB{40+25=65} \\
+				\hline
+				\textbf{Total} & 60 & 50 & \mBleuWB{60+50=110} \\
+				\hline
+			\end{tabular}
+		\end{center}
+	\end{corrBox}
+	\item Combien d'animaux reste-t-il à adopter ?
+
+	\begin{corrBox}
+		On lit le total de la ligne \og Non adoptés \fg{} : il reste \textbf{65 animaux} à adopter.
+
+		(Vérification : $110-45=65$.)
+	\end{corrBox}
+	\item Calculer la fréquence d'adoption parmi les chiens, parmi les chats, puis parmi l'ensemble des animaux (arrondir à 0,1 \% près).
+
+	\begin{corrBox}
+		Parmi les chiens : $\dfrac{20}{60}\approx0,333$ soit environ $\mathbf{33,3}$ \textbf{\%}.
+
+		Parmi les chats : $\dfrac{25}{50}=0,5$ soit $\mathbf{50}$ \textbf{\%}.
+
+		Parmi l'ensemble des animaux : $\dfrac{45}{110}\approx0,409$ soit environ $\mathbf{40,9}$ \textbf{\%}.
+
+		Les chats sont, en proportion, plus souvent adoptés que les chiens.
+	\end{corrBox}
+\end{enumMet}
+
+%==================================================================
+\exerciceDS{} \textbf{Déchets marins}
+
+La composition globale des déchets marins est donnée dans le tableau ci-dessous.
+
+\begin{center}
+	\setlength{\extrarowheight}{3pt}
+	\begin{tabular}{|l|c|c|c|c|}
+		\hline
+		\textbf{Type} & Plastique & Bois & Métal & Autre \\
+		\hline
+		\textbf{Pourcentage} & 70 \% & 3,5 \% & 3 \% & 23,5 \% \\
+		\hline
+	\end{tabular}
+\end{center}
+
+\begin{enumMet}
+	\item Représenter ces données sous la forme d'un diagramme en barres.
+
+	\begin{corrBox}
+		Chaque barre a une hauteur proportionnelle au pourcentage (ici 1 graduation = 10 \%).
+		\begin{center}
+			\begin{tikzpicture}
+				\begin{axis}[ybar, width=10cm, height=6cm, bar width=1cm,
+					symbolic x coords={Plastique,Bois,Métal,Autre}, xtick=data,
+					ymin=0, ymax=80, ytick={0,10,...,80}, ymajorgrids, grid style={gray!25},
+					ylabel={\%}, ylabel style={font=\small, rotate=-90},
+					nodes near coords={\pgfmathprintnumber[use comma]{\pgfplotspointmeta}\,\%},
+					nodes near coords style={font=\scriptsize},
+					tick label style={font=\small}, enlarge x limits=0.15]
+					\addplot[fill=cyan!60!black, draw=none] coordinates {(Plastique,70) (Bois,3.5) (Métal,3) (Autre,23.5)};
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+	\end{corrBox}
+	\item Calculer la mesure de l'angle de chaque secteur, puis représenter ces données par un diagramme circulaire.
+
+	\begin{corrBox}
+		Le disque entier ($360\degree{}$) représente $100\,\%$, donc $1\,\% \to 3,6\degree{}$ : l'angle d'un secteur est égal au pourcentage multiplié par $3,6$.
+
+		\begin{minipage}[c]{0.5\linewidth}
+			\setlength{\extrarowheight}{3pt}\setlength{\tabcolsep}{5pt}
+			\begin{tabular}{|l|c|c|}
+				\hline
+				\textbf{Type} & \textbf{\%} & \textbf{Angle} \\
+				\hline
+				Plastique & 70 & $70\times3,6=252\degree{}$ \\
+				\hline
+				Bois & 3,5 & $3,5\times3,6=12,6\degree{}$ \\
+				\hline
+				Métal & 3 & $3\times3,6=10,8\degree{}$ \\
+				\hline
+				Autre & 23,5 & $23,5\times3,6=84,6\degree{}$ \\
+				\hline
+				Total & 100 & $360\degree{}$ \\
+				\hline
+			\end{tabular}
+		\end{minipage}\hfill
+		\begin{minipage}[c]{0.45\linewidth}
+			\begin{center}
+				\begin{tikzpicture}
+					\secteur{1.8}{90}{-162}{cyan!60!black}{}
+					\node[white, font=\footnotesize\bfseries] at (-36:0.8) {Plastique};
+					\secteur{1.8}{-162}{-174.6}{brown!70}{}
+					\secteur{1.8}{-174.6}{-185.4}{gray!70}{}
+					\secteur{1.8}{-185.4}{-270}{orange!70}{Autre}
+					\draw (-168.3:1.7) -- (-160:2.4) node[left, font=\footnotesize] {Bois};
+					\draw (-180:1.7) -- (-185:2.4) node[left, font=\footnotesize] {Métal};
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{corrBox}
+\end{enumMet}
+
+%==================================================================
+\exerciceDS{} \textbf{Sécurité routière}
+
+Voici la répartition des blessés sur les routes en France en 2020 en fonction du type de route.
+
+\begin{center}
+	\setlength{\extrarowheight}{3pt}
+	\begin{tabular}{|l|c|}
+		\hline
+		\textbf{Type de route} & \textbf{Nombre de blessés} \\
+		\hline
+		Autoroutes & 6\,000 \\
+		\hline
+		Routes nationales & 3\,000 \\
+		\hline
+		Routes départementales & 27\,200 \\
+		\hline
+		Autres routes & 19\,700 \\
+		\hline
+	\end{tabular}
+\end{center}
+
+\begin{enumMet}
+	\item Représenter ces données sous la forme d'un diagramme en barres.
+
+	\begin{corrBox}
+		On choisit une échelle adaptée : une graduation pour 5\,000 blessés.
+		\begin{center}
+			\begin{tikzpicture}
+				\begin{axis}[ybar, width=11cm, height=6.5cm, bar width=1.1cm,
+					xtick={1,2,3,4},
+					xticklabels={Autoroutes, Routes nationales, Routes départementales, Autres routes},
+					xticklabel style={align=center, text width=2.8cm, font=\small},
+					ymin=0, ymax=30000, ytick={0,5000,...,30000}, ymajorgrids, grid style={gray!25},
+					scaled y ticks=false,
+					yticklabel style={font=\scriptsize, /pgf/number format/1000 sep={\,}},
+					nodes near coords, nodes near coords style={font=\scriptsize, /pgf/number format/1000 sep={\,}},
+					enlarge x limits=0.15]
+					\addplot[fill=red!60!black, draw=none] coordinates {(1,6000) (2,3000) (3,27200) (4,19700)};
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+	\end{corrBox}
+	\item Quelle part des blessés (en pourcentage, arrondi à 0,1 \%) l'a été sur une route départementale ?
+
+	\begin{corrBox}
+		Nombre total de blessés : $6\,000+3\,000+27\,200+19\,700=55\,900$.
+
+		Part sur les routes départementales : $\dfrac{27\,200}{55\,900}\approx0,487$ soit environ $\mathbf{48,7}$ \textbf{\%}.
+
+		Près de la moitié des blessés l'ont été sur une route départementale.
+	\end{corrBox}
+\end{enumMet}
+
+%==================================================================
+\exerciceDS{} \textbf{Un diagramme trompeur}
+
+Le 25 mars 2018, dans son reportage sur la grève des cheminots, une chaîne d'information en continu a affiché le diagramme circulaire suivant.
+
+\begin{center}
+	\begin{tikzpicture}
+		\node[align=left, font=\small\bfseries, text width=4cm] at (-5,0) {Que pensez-vous de la mobilisation des organisations syndicales contre le projet de réforme du gouvernement ?};
+		\secteur{1.6}{90}{-130}{red!55}{48 \%}
+		\secteur{1.6}{-130}{-170}{orange!70}{15 \%}
+		\secteur{1.6}{-170}{-270}{cyan!60!black}{37 \%}
+		\node[red!70!black, font=\small] at (2.3,0.9) {+2 pts};
+		\node[cyan!50!black, font=\small] at (-2.1,1.3) {$-3$ pts};
+		\fill[cyan!60!black] (-2.8,-2.2) rectangle ++(0.25,0.25); \node[right, font=\footnotesize] at (-2.55,-2.075) {Soutien};
+		\fill[red!55] (-1.0,-2.2) rectangle ++(0.25,0.25); \node[right, font=\footnotesize] at (-0.75,-2.075) {Opposition};
+		\fill[orange!70] (1.3,-2.2) rectangle ++(0.25,0.25); \node[right, font=\footnotesize] at (1.55,-2.075) {Indifférent};
+	\end{tikzpicture}
+\end{center}
+
+\begin{enumMet}
+	\item Pourquoi ce diagramme est-il incorrect ?
+
+	\begin{corrBox}
+		Dans un diagramme circulaire, l'angle de chaque secteur doit être \textbf{proportionnel} au pourcentage représenté.
+
+		Or le secteur \og Opposition \fg{} (48 \%) occupe \textbf{plus de la moitié} du disque, alors que $48\,\%<50\,\%$. À l'inverse, le secteur \og Soutien \fg{} (37 \%) est représenté trop petit.
+
+		Le diagramme donne donc une fausse impression visuelle : l'opposition paraît majoritaire alors qu'elle ne l'est pas.
+	\end{corrBox}
+	\item Calculer la mesure de l'angle de chaque secteur, puis construire le diagramme circulaire correctement.
+
+	\begin{corrBox}
+		$1\,\%\to3,6\degree{}$ :
+
+		\begin{minipage}[c]{0.55\linewidth}
+			\setlength{\extrarowheight}{3pt}\setlength{\tabcolsep}{5pt}
+			\begin{tabular}{|l|c|c|}
+				\hline
+				\textbf{Opinion} & \textbf{\%} & \textbf{Angle} \\
+				\hline
+				Soutien & 37 & $37\times3,6=133,2\degree{}$ \\
+				\hline
+				Opposition & 48 & $48\times3,6=172,8\degree{}$ \\
+				\hline
+				Indifférent & 15 & $15\times3,6=54\degree{}$ \\
+				\hline
+				Total & 100 & $360\degree{}$ \\
+				\hline
+			\end{tabular}
+		\end{minipage}\hfill
+		\begin{minipage}[c]{0.4\linewidth}
+			\begin{center}
+				\begin{tikzpicture}
+					\secteur{1.6}{90}{-82.8}{red!55}{48 \%}
+					\secteur{1.6}{-82.8}{-136.8}{orange!70}{15 \%}
+					\secteur{1.6}{-136.8}{-270}{cyan!60!black}{\color{white}37 \%}
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+
+		\medskip
+		Le secteur \og Opposition \fg{} occupe maintenant un peu moins de la moitié du disque.
+	\end{corrBox}
+\end{enumMet}
+
+%==================================================================
+\exerciceDS{} \textbf{Occupation du territoire}
+
+En France, 30 \% du territoire est occupé par des forêts, 4 \% par des landes et 57 \% par des terres agricoles. Le reste du territoire est sans végétation et correspond aux routes, aux bâtiments, aux rochers et aux glaciers.
+
+\begin{enumMet}
+	\item Quel pourcentage du territoire est sans végétation ?
+
+	\begin{corrBox}
+		$100-(30+4+57)=100-91=\mathbf{9}$ \textbf{\%} du territoire est sans végétation.
+	\end{corrBox}
+	\item Représenter ces données sous la forme d'un diagramme semi-circulaire.
+
+	\begin{corrBox}
+		Dans un diagramme \textbf{semi}-circulaire, le demi-disque ($180\degree{}$) représente $100\,\%$, donc $1\,\%\to1,8\degree{}$.
+
+		\begin{minipage}[c]{0.5\linewidth}
+			\setlength{\extrarowheight}{3pt}\setlength{\tabcolsep}{5pt}
+			\begin{tabular}{|l|c|c|}
+				\hline
+				\textbf{Occupation} & \textbf{\%} & \textbf{Angle} \\
+				\hline
+				Forêts & 30 & $30\times1,8=54\degree{}$ \\
+				\hline
+				Landes & 4 & $4\times1,8=7,2\degree{}$ \\
+				\hline
+				Terres agricoles & 57 & $57\times1,8=102,6\degree{}$ \\
+				\hline
+				Sans végétation & 9 & $9\times1,8=16,2\degree{}$ \\
+				\hline
+				Total & 100 & $180\degree{}$ \\
+				\hline
+			\end{tabular}
+		\end{minipage}\hfill
+		\begin{minipage}[c]{0.45\linewidth}
+			\begin{center}
+				\begin{tikzpicture}
+					\secteur{2.1}{180}{126}{green!50!black}{\color{white}Forêts}
+					\secteur{2.1}{126}{118.8}{lime!70!black}{}
+					\secteur{2.1}{118.8}{16.2}{yellow!70!orange}{Agricoles}
+					\secteur{2.1}{16.2}{0}{gray!60}{}
+					\draw (122.4:2.0) -- (122.4:2.5) node[above, font=\footnotesize] {Landes};
+					\draw (8.1:2.0) -- (8.1:2.4) node[right, font=\footnotesize, align=left] {Sans\\végétation};
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{corrBox}
+\end{enumMet}
+
+%==================================================================
+\exerciceDS{}
+
+Déterminer le point moyen du nuage de points de la série statistique suivante.
+
+\begin{center}
+	\setlength{\extrarowheight}{3pt}
+	\begin{tabular}{|c|*{6}{c|}}
+		\hline
+		$x_i$ & $-4$ & $-1$ & 0 & 5 & 8 & 9 \\
+		\hline
+		$y_i$ & 3 & 1 & 6 & 2 & 5 & 4 \\
+		\hline
+	\end{tabular}
+\end{center}
+
+\begin{corrBox}
+	La série comporte $n=6$ valeurs.
+
+	$\overline{x}=\dfrac{-4+(-1)+0+5+8+9}{6}=\dfrac{17}{6}\approx2,83$
+
+	$\overline{y}=\dfrac{3+1+6+2+5+4}{6}=\dfrac{21}{6}=3,5$
+
+	Le point moyen du nuage est $G\left(\dfrac{17}{6}\,;3,5\right)$, soit environ $G(2,83\,;3,5)$.
+\end{corrBox}
+
+%==================================================================
+\exerciceDS{}
+
+On considère la série statistique suivante.
+
+\begin{center}
+	\setlength{\extrarowheight}{3pt}
+	\begin{tabular}{|c|*{6}{c|}}
+		\hline
+		$x_i$ & 0 & 2 & 3 & 6 & 8 & 10 \\
+		\hline
+		$y_i$ & $-2$ & $-1$ & 2 & 4 & 5 & 7 \\
+		\hline
+	\end{tabular}
+\end{center}
+
+\begin{enumMet}
+	\item Tracer le nuage de points associé.
+
+	\begin{corrBox}
+		Voir le graphique de la question 3) : les croix bleues représentent les points $(x_i\,;y_i)$.
+	\end{corrBox}
+	\item On sépare la série en deux groupes de taille égale. Déterminer les points moyens des deux groupes.
+
+	\begin{corrBox}
+		Les abscisses sont déjà rangées dans l'ordre croissant. On forme deux groupes de 3 points.
+
+		Groupe 1 (abscisses 0, 2, 3) :
+		$x_{G_1}=\dfrac{0+2+3}{3}=\dfrac{5}{3}\approx1,67$ \quad et \quad
+		$y_{G_1}=\dfrac{-2+(-1)+2}{3}=-\dfrac{1}{3}\approx-0,33$.
+
+		Donc $G_1\left(\dfrac{5}{3}\,;-\dfrac{1}{3}\right)$.
+
+		Groupe 2 (abscisses 6, 8, 10) :
+		$x_{G_2}=\dfrac{6+8+10}{3}=\dfrac{24}{3}=8$ \quad et \quad
+		$y_{G_2}=\dfrac{4+5+7}{3}=\dfrac{16}{3}\approx5,33$.
+
+		Donc $G_2\left(8\,;\dfrac{16}{3}\right)$.
+	\end{corrBox}
+	\item Placer les points moyens de chaque groupe sur le graphique et tracer la droite de Mayer.
+
+	\begin{corrBox}
+		La droite de Mayer est la droite $(G_1G_2)$.
+		\begin{center}
+			\begin{tikzpicture}
+				\begin{axis}[repere, width=10cm, height=7.5cm,
+					xmin=-1, xmax=11, ymin=-3, ymax=8,
+					xtick={0,...,10}, ytick={-2,...,7}]
+					\addplot[nuage] coordinates {(0,-2) (2,-1) (3,2) (6,4) (8,5) (10,7)};
+					\addplot[thick, green!50!black, domain=-1:11] {17/19*x-104/57};
+					\addplot[pmoyen] coordinates {(5/3,-1/3) (8,16/3)};
+					\addplot[only marks, mark=square*, mark size=2pt, violet] coordinates {(29/6,2.5)};
+					\node[red!85!white, anchor=south east, font=\small] at (axis cs:5/3,-1/3) {$G_1$};
+					\node[red!85!white, anchor=south east, font=\small] at (axis cs:8,16/3) {$G_2$};
+					\node[violet, anchor=north west, font=\small] at (axis cs:29/6,2.5) {$G$};
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+	\end{corrBox}
+	\item Calculer les coordonnées du point moyen $G$ de la série et vérifier qu'il appartient à la droite de Mayer.
+
+	\begin{corrBox}
+		$\overline{x}=\dfrac{0+2+3+6+8+10}{6}=\dfrac{29}{6}\approx4,83$ \quad et \quad
+		$\overline{y}=\dfrac{-2-1+2+4+5+7}{6}=\dfrac{15}{6}=2,5$.
+
+		Donc $G\left(\dfrac{29}{6}\,;2,5\right)$.
+
+		\textbf{Vérification} : on compare les coefficients directeurs des droites $(G_1G_2)$ et $(G_1G)$.
+		\[
+		\frac{y_{G_2}-y_{G_1}}{x_{G_2}-x_{G_1}}=\frac{\frac{16}{3}+\frac{1}{3}}{8-\frac{5}{3}}=\frac{\frac{17}{3}}{\frac{19}{3}}=\frac{17}{19}
+		\qquad
+		\frac{y_{G}-y_{G_1}}{x_{G}-x_{G_1}}=\frac{\frac{5}{2}+\frac{1}{3}}{\frac{29}{6}-\frac{5}{3}}=\frac{\frac{17}{6}}{\frac{19}{6}}=\frac{17}{19}
+		\]
+		Les deux coefficients directeurs sont égaux et les droites ont le point $G_1$ en commun : les points $G_1$, $G_2$ et $G$ sont alignés.
+
+		Le point moyen $G$ appartient bien à la droite de Mayer (c'est toujours le cas lorsque les deux groupes ont le même effectif).
+	\end{corrBox}
+\end{enumMet}
+
+%==================================================================
+\exerciceDS{}
+
+On considère la série statistique suivante.
+
+\begin{center}
+	\setlength{\extrarowheight}{3pt}
+	\begin{tabular}{|c|*{5}{c|}}
+		\hline
+		$x_i$ & $-5$ & $-2$ & 0 & 4 & 7,5 \\
+		\hline
+		$y_i$ & 10,5 & 8 & 7 & 3 & 0,5 \\
+		\hline
+	\end{tabular}
+\end{center}
+
+\begin{enumMet}
+	\item Tracer le nuage de points associé.
+
+	\begin{corrBox}
+		Voir le graphique de la question 3).
+	\end{corrBox}
+	\item On sépare la série en deux groupes : le premier contenant trois points et le second contenant les deux autres. Déterminer les points moyens des deux groupes.
+
+	\begin{corrBox}
+		Groupe 1 (abscisses $-5$, $-2$, $0$) :
+
+		$x_{G_1}=\dfrac{-5+(-2)+0}{3}=-\dfrac{7}{3}\approx-2,33$ \quad et \quad
+		$y_{G_1}=\dfrac{10,5+8+7}{3}=\dfrac{25,5}{3}=8,5$.
+
+		Donc $G_1\left(-\dfrac{7}{3}\,;8,5\right)$.
+
+		Groupe 2 (abscisses $4$ et $7,5$) : attention, ce groupe ne contient que \textbf{2} points, on divise donc par 2.
+
+		$x_{G_2}=\dfrac{4+7,5}{2}=\dfrac{11,5}{2}=5,75$ \quad et \quad
+		$y_{G_2}=\dfrac{3+0,5}{2}=\dfrac{3,5}{2}=1,75$.
+
+		Donc $G_2(5,75\,;1,75)$.
+	\end{corrBox}
+	\item Placer les points moyens sur le graphique et tracer la droite de Mayer.
+
+	\begin{corrBox}
+		\begin{center}
+			\begin{tikzpicture}
+				\begin{axis}[repere, width=10cm, height=7.5cm,
+					xmin=-6, xmax=9, ymin=-1, ymax=12,
+					xtick={-5,...,8}, ytick={0,...,11}]
+					\addplot[nuage] coordinates {(-5,10.5) (-2,8) (0,7) (4,3) (7.5,0.5)};
+					\addplot[thick, green!50!black, domain=-6:9] {8.5+(1.75-8.5)/(5.75+7/3)*(x+7/3)};
+					\addplot[pmoyen] coordinates {(-7/3,8.5) (5.75,1.75)};
+					\node[red!85!white, anchor=south west, font=\small] at (axis cs:-7/3,8.5) {$G_1$};
+					\node[red!85!white, anchor=south west, font=\small] at (axis cs:5.75,1.75) {$G_2$};
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+		La droite de Mayer $(G_1G_2)$ est décroissante : quand $x$ augmente, $y$ diminue.
+	\end{corrBox}
+\end{enumMet}
+
+%==================================================================
+\exerciceDS{} \textbf{Interpolation ou extrapolation ?}
+
+Une étude relève la consommation électrique d'un logement selon la température extérieure. Les températures relevées vont de $-10$~\celsius{} à $10$~\celsius{}. On réalise un ajustement affine du nuage obtenu.
+
+\begin{enumMet}
+	\item Pour chaque estimation, dire s'il s'agit d'une interpolation ou d'une extrapolation.
+	\begin{multicols}{2}
+	\begin{enumMet}
+		\item Consommation pour 0~\celsius{}.
+		\item Consommation pour 15~\celsius{}.
+		\item Consommation pour $-12$~\celsius{}.
+		\item Consommation pour 5,5~\celsius{}.
+	\end{enumMet}
+	\end{multicols}
+
+	\begin{corrBox}
+		Le domaine d'étude est l'intervalle $[-10\,;10]$.
+		\begin{itemize}
+			\item[a)] $0\in[-10\,;10]$ : \textbf{interpolation}.
+			\item[b)] $15\notin[-10\,;10]$ ($15>10$) : \textbf{extrapolation}.
+			\item[c)] $-12\notin[-10\,;10]$ ($-12<-10$) : \textbf{extrapolation}.
+			\item[d)] $5,5\in[-10\,;10]$ : \textbf{interpolation}.
+		\end{itemize}
+	\end{corrBox}
+	\item Laquelle de ces deux catégories d'estimations faut-il interpréter avec le plus de prudence ? Pourquoi ?
+
+	\begin{corrBox}
+		Il faut être le plus prudent avec les \textbf{extrapolations} : elles sont faites en dehors du domaine où l'on a des données, et rien ne garantit que le modèle affine y reste valable.
+
+		Par exemple, au-delà d'une certaine température, on n'allume plus le chauffage : la consommation ne continue pas à baisser régulièrement.
+	\end{corrBox}
+\end{enumMet}
+
+%==================================================================
+\exerciceDS{} \textbf{Chiffre d'affaires}
+
+Voici le tableau présentant le chiffre d'affaires, en milliers d'euros, réalisé par une entreprise. On note $x_i$ le rang de l'année : $x_i=\text{année}-2010$.
+
+\begin{center}
+	\setlength{\extrarowheight}{3pt}
+	\begin{tabular}{|l|*{6}{c|}}
+		\hline
+		\textbf{Année} & 2010 & 2012 & 2014 & 2016 & 2018 & 2020 \\
+		\hline
+		\textbf{Rang} $x_i$ & 0 & 2 & 4 & 6 & 8 & 10 \\
+		\hline
+		\textbf{Chiffre d'affaires} $y_i$ & 10 & 12 & 15 & 14 & 16 & 18 \\
+		\hline
+	\end{tabular}
+\end{center}
+
+\begin{enumMet}
+	\item Tracer le nuage de points $(x_i\,;y_i)$ de la série et la droite de Mayer associée à cette série.
+
+	\begin{corrBox}
+		On partage la série en deux groupes de 3 points.
+
+		Groupe 1 (rangs 0, 2, 4) :
+		$x_{G_1}=\dfrac{0+2+4}{3}=2$ \quad et \quad $y_{G_1}=\dfrac{10+12+15}{3}=\dfrac{37}{3}\approx12,33$. \quad Donc $G_1\left(2\,;\dfrac{37}{3}\right)$.
+
+		Groupe 2 (rangs 6, 8, 10) :
+		$x_{G_2}=\dfrac{6+8+10}{3}=8$ \quad et \quad $y_{G_2}=\dfrac{14+16+18}{3}=16$. \quad Donc $G_2(8\,;16)$.
+
+		La droite de Mayer est la droite $(G_1G_2)$.
+		\begin{center}
+			\begin{tikzpicture}
+				\begin{axis}[repere, width=14cm, height=8cm,
+					xmin=0, xmax=26.5, ymin=0, ymax=28,
+					xtick={0,2,...,24}, ytick={0,2,...,26},
+					xlabel={rang}, ylabel={milliers d'\euro},
+					xlabel style={font=\scriptsize, anchor=north east},
+					ylabel style={font=\scriptsize, anchor=south west}]
+					\addplot[nuage] coordinates {(0,10) (2,12) (4,15) (6,14) (8,16) (10,18)};
+					\addplot[thick, green!50!black, domain=0:25] {11/18*x+100/9};
+					\addplot[pmoyen] coordinates {(2,37/3) (8,16)};
+					\node[red!85!white, anchor=south east, font=\small] at (axis cs:2,37/3) {$G_1$};
+					\node[red!85!white, anchor=south east, font=\small] at (axis cs:8,16) {$G_2$};
+					\draw[dashed, violet, thick, -stealth] (axis cs:15,0) -- (axis cs:15,20.28) -- (axis cs:0,20.28);
+					\draw[dashed, orange!90!black, thick, -stealth] (axis cs:0,25) -- (axis cs:22.73,25) -- (axis cs:22.73,0);
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+	\end{corrBox}
+	\item À l'aide de ce modèle et par lecture graphique, estimer le chiffre d'affaires prévisible pour 2025.
+
+	\begin{corrBox}
+		2025 correspond au rang $x=2025-2010=15$.
+
+		On lit (tirets violets) : pour $x=15$, $y\approx20$. Le chiffre d'affaires prévisible en 2025 est d'environ \textbf{20 milliers d'euros}.
+
+		C'est une extrapolation ($15>10$).
+	\end{corrBox}
+	\item À partir de quelle année le chiffre d'affaires devrait-il dépasser les 25 milliers d'euros ?
+
+	\begin{corrBox}
+		On lit (tirets orange) : la droite atteint $y=25$ pour $x$ compris entre 22 et 23.
+
+		Le chiffre d'affaires dépasserait 25 milliers d'euros à partir du rang 23, c'est-à-dire en \textbf{2033}.
+	\end{corrBox}
+	\item Déterminer l'équation réduite de la droite de Mayer.
+
+	\begin{corrBox}
+		L'équation réduite est de la forme $y=ax+b$.
+
+		Coefficient directeur :
+		$a=\dfrac{y_{G_2}-y_{G_1}}{x_{G_2}-x_{G_1}}=\dfrac{16-\frac{37}{3}}{8-2}=\dfrac{\frac{11}{3}}{6}=\dfrac{11}{18}\approx0,61$.
+
+		$G_2(8\,;16)$ appartient à la droite : $16=\dfrac{11}{18}\times8+b \iff b=16-\dfrac{88}{18}=16-\dfrac{44}{9}=\dfrac{100}{9}\approx11,11$.
+
+		L'équation réduite de la droite de Mayer est $\mVertWB{y=\dfrac{11}{18}x+\dfrac{100}{9}}$, soit environ $y\approx0,61x+11,11$.
+
+		Vérification avec $G_1$ : $\dfrac{11}{18}\times2+\dfrac{100}{9}=\dfrac{11}{9}+\dfrac{100}{9}=\dfrac{111}{9}=\dfrac{37}{3}$. \checkmark
+	\end{corrBox}
+	\item Retrouver les résultats des questions 2) et 3) par un calcul.
+
+	\begin{corrBox}
+		\textbf{Question 2)} : pour $x=15$,
+		$y=\dfrac{11}{18}\times15+\dfrac{100}{9}=\dfrac{55}{6}+\dfrac{100}{9}=\dfrac{165}{18}+\dfrac{200}{18}=\dfrac{365}{18}\approx20,3$.
+
+		Le chiffre d'affaires prévisible en 2025 est d'environ \textbf{20\,300 \euro}, ce qui confirme la lecture graphique.
+
+		\textbf{Question 3)} : on résout l'inéquation
+		\begin{align*}
+		\frac{11}{18}x+\frac{100}{9}>25 &\iff \frac{11}{18}x>25-\frac{100}{9} \iff \frac{11}{18}x>\frac{125}{9}\\
+		&\iff x>\frac{125}{9}\times\frac{18}{11} \iff x>\frac{250}{11}\approx22,7.
+		\end{align*}
+		Le rang étant un entier, le premier rang qui convient est $x=23$, soit l'année $2010+23=\mathbf{2033}$.
+
+		(Contrôle : pour $x=22$, $y\approx24,6<25$ ; pour $x=23$, $y\approx25,2>25$.)
+	\end{corrBox}
+\end{enumMet}
+
+%==================================================================
+\exerciceDS{} \textbf{Croissance d'un enfant}
+
+On a relevé la taille d'un enfant (en cm) en fonction de son âge (en mois).
+
+\begin{center}
+	\setlength{\extrarowheight}{3pt}
+	\begin{tabular}{|l|*{6}{c|}}
+		\hline
+		\textbf{Âge} $x_i$ (mois) & 3 & 6 & 9 & 12 & 15 & 18 \\
+		\hline
+		\textbf{Taille} $y_i$ (cm) & 61 & 67 & 72 & 76 & 79 & 82 \\
+		\hline
+	\end{tabular}
+\end{center}
+
+\begin{enumMet}
+	\item Représenter le nuage de points et calculer les coordonnées du point moyen $G$.
+
+	\begin{corrBox}
+		Nuage : voir le graphique de la question 3).
+
+		$\overline{x}=\dfrac{3+6+9+12+15+18}{6}=\dfrac{63}{6}=10,5$ \quad et \quad
+		$\overline{y}=\dfrac{61+67+72+76+79+82}{6}=\dfrac{437}{6}\approx72,83$.
+
+		Le point moyen est $G(10,5\,;72,83)$ (valeurs arrondies).
+	\end{corrBox}
+	\item À l'aide de la calculatrice, déterminer une équation de la droite d'ajustement de $y$ en $x$ par la méthode des moindres carrés (coefficients arrondis à 0,01).
+
+	\begin{corrBox}
+		On saisit les âges dans une première liste et les tailles dans une seconde, puis on demande une régression linéaire ($y=ax+b$).
+
+		La calculatrice affiche $a\approx1,380952$ et $b\approx58,333333$.
+
+		Une équation de la droite d'ajustement est $\mVert{y=1,38x+58,33}$.
+	\end{corrBox}
+	\item Vérifier que cette droite passe (à peu près) par $G$, puis la tracer.
+
+	\begin{corrBox}
+		Pour $x=10,5$ : $1,38\times10,5+58,33=14,49+58,33=72,82\approx72,83$.
+
+		La droite passe bien (aux arrondis près) par le point moyen $G$.
+
+		Pour la tracer, on calcule deux points : pour $x=0$, $y=58,33$ ; pour $x=20$, $y=1,38\times20+58,33=85,93$.
+		\begin{center}
+			\begin{tikzpicture}
+				\begin{axis}[width=11cm, height=7cm,
+					axis x line=bottom, axis y line=left,
+					grid=both, grid style={gray!25},
+					tick label style={font=\scriptsize},
+					xmin=0, xmax=20, ymin=55, ymax=90,
+					xtick={0,2,...,20}, ytick={55,60,...,90},
+					xlabel={âge (mois)}, ylabel={taille (cm)},
+					label style={font=\scriptsize}]
+					\addplot[nuage] coordinates {(3,61) (6,67) (9,72) (12,76) (15,79) (18,82)};
+					\addplot[thick, green!50!black, domain=0:20] {1.38*x+58.33};
+					\addplot[pmoyen] coordinates {(10.5,72.83)};
+					\node[red!85!white, anchor=north west, font=\small] at (axis cs:10.5,72.83) {$G$};
+					\draw[dashed, violet, thick, -stealth] (axis cs:10,55) -- (axis cs:10,72.13) -- (axis cs:0,72.13);
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+	\end{corrBox}
+	\item Estimer la taille de l'enfant à 10 mois. S'agit-il d'une interpolation ou d'une extrapolation ?
+
+	\begin{corrBox}
+		Pour $x=10$ : $y=1,38\times10+58,33=13,8+58,33=72,13$.
+
+		À 10 mois, la taille de l'enfant est estimée à environ \textbf{72,1 cm}.
+
+		$10\in[3\,;18]$ : il s'agit d'une \textbf{interpolation}.
+	\end{corrBox}
+	\item Estimer la taille de l'enfant à 5 ans. Ce résultat vous paraît-il réaliste ? Commenter.
+
+	\begin{corrBox}
+		5 ans $=5\times12=60$ mois. Pour $x=60$ : $y=1,38\times60+58,33=82,8+58,33=141,13$.
+
+		Le modèle donne environ \textbf{141 cm} à 5 ans.
+
+		Ce résultat \textbf{n'est pas réaliste} : un enfant de 5 ans mesure en général environ 1,10 m. Il s'agit d'une \textbf{extrapolation} très loin du domaine d'étude ($60\gg18$) : la croissance ralentit avec l'âge (on le voit déjà sur le nuage, dont les points \og s'infléchissent \fg), donc le modèle affine n'est plus valable.
+	\end{corrBox}
+\end{enumMet}
+
+%==================================================================
+\exerciceDS{} \textbf{Concentration en CO$_2$ et tableur}
+
+Le tableau ci-dessous, saisi dans un tableur, donne la concentration moyenne annuelle de dioxyde de carbone dans l'atmosphère, mesurée à l'observatoire de Mauna Loa (Hawaï), en parties par million (ppm). La ligne 1 contient le rang de l'année ($x_i=\text{année}-2000$).
+
+\begin{center}
+	\setlength{\extrarowheight}{3pt}
+	\begin{tabular}{|c|l|c|c|c|c|c|}
+		\hline
+		& \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} & \textbf{F} \\
+		\hline
+		\textbf{1} & Rang $x_i$ & 0 & 5 & 10 & 15 & 20 \\
+		\hline
+		\textbf{2} & CO$_2$ $y_i$ (ppm) & 369,7 & 379,9 & 389,9 & 401,0 & 414,2 \\
+		\hline
+	\end{tabular}
+\end{center}
+
+\begin{enumMet}
+	\item Quelles formules faut-il saisir pour calculer les coordonnées du point moyen $G$ ? Donner ces coordonnées.
+
+	\begin{corrBox}
+		Abscisse de $G$ : \texttt{=MOYENNE(B1:F1)} \qquad Ordonnée de $G$ : \texttt{=MOYENNE(B2:F2)}
+
+		$\overline{x}=\dfrac{0+5+10+15+20}{5}=\dfrac{50}{5}=10$
+
+		$\overline{y}=\dfrac{369,7+379,9+389,9+401,0+414,2}{5}=\dfrac{1\,954,7}{5}=390,94$.
+
+		Le point moyen est $G(10\,;390,94)$.
+	\end{corrBox}
+	\item Le tableur dispose des fonctions \texttt{PENTE} et \texttt{ORDONNEE.ORIGINE}. Quelles formules saisir pour obtenir les coefficients $a$ et $b$ de la droite des moindres carrés ? On obtient $a=2,202$ et $b=368,92$ : écrire l'équation de la droite.
+
+	\begin{corrBox}
+		Ces fonctions prennent d'abord la plage des $y_i$, puis celle des $x_i$ :
+
+		$a$ : \texttt{=PENTE(B2:F2;B1:F1)} \qquad $b$ : \texttt{=ORDONNEE.ORIGINE(B2:F2;B1:F1)}
+
+		Équation de la droite des moindres carrés : $\mVert{y=2,202x+368,92}$.
+
+		Contrôle : pour $x=10$, $y=22,02+368,92=390,94$ : la droite passe bien par $G$.
+	\end{corrBox}
+	\item Estimer la concentration en CO$_2$ en 2030. Interpolation ou extrapolation ?
+
+	\begin{corrBox}
+		2030 correspond au rang $x=30$ : $y=2,202\times30+368,92=66,06+368,92=434,98$.
+
+		Le modèle prévoit environ \textbf{435 ppm} en 2030.
+
+		$30\notin[0\,;20]$ : c'est une \textbf{extrapolation}.
+	\end{corrBox}
+	\item Selon ce modèle, à partir de quelle année la concentration dépasserait-elle 450 ppm ?
+
+	\begin{corrBox}
+		\[
+		2,202x+368,92>450 \iff 2,202x>81,08 \iff x>\frac{81,08}{2,202}\approx36,8.
+		\]
+		Le premier rang entier qui convient est $x=37$, soit l'année $2000+37=\mathbf{2037}$.
+	\end{corrBox}
+	\item En 2024, la concentration mesurée était d'environ 424,6 ppm. Comparer avec la valeur donnée par le modèle. Que peut-on en penser ?
+
+	\begin{corrBox}
+		2024 correspond à $x=24$ : $y=2,202\times24+368,92=52,848+368,92\approx421,8$ ppm.
+
+		La valeur mesurée (424,6 ppm) est \textbf{supérieure} à celle du modèle (421,8 ppm).
+
+		En observant les données, les augmentations sur 5 ans sont de plus en plus fortes ($+10,2$ ; $+10,0$ ; $+11,1$ ; $+13,2$) : la concentration augmente de plus en plus vite. Le modèle affine \textbf{sous-estime} donc l'évolution, et le seuil de 450 ppm risque d'être atteint avant 2037. Une extrapolation doit toujours être interprétée avec prudence.
+	\end{corrBox}
+\end{enumMet}
+
+\end{document}
